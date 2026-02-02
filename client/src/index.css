@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-blue: #00f3ff;
+  --neon-border: rgba(0, 243, 255, 0.5);
+  --neon-glow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
+  --glass-bg: rgba(5, 11, 20, 0.7);
+  --deep-space: #050b14;
+  --panel-border: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background-color: var(--deep-space);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.05) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop stop-color='%2300f3ff' stop-opacity='0.1' offset='0'/%3E%3Cstop stop-color='%23050b14' stop-opacity='1' offset='1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%23050b14'/%3E%3Ccircle cx='50%25' cy='50%25' r='40%25' fill='url(%23g)'/%3E%3C/svg%3E");
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+/* Sci-Fi Components */
+.sci-fi-container {
+  @apply relative;
+}
+
+.sci-fi-panel {
+  background: rgba(5, 11, 20, 0.85);
+  border: 1px solid var(--neon-blue);
+  box-shadow: var(--neon-glow);
+  clip-path: polygon(20px 0, 100% 0,
+      100% calc(100% - 20px), calc(100% - 20px) 100%,
+      0 100%, 0 20px);
+  position: relative;
+  backdrop-filter: blur(5px);
+}
+
+.sci-fi-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1px solid transparent;
+  z-index: -1;
+}
+
+/* Corner Accents */
+.corner-accent {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--neon-blue);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.corner-tl {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-tr {
+  top: -2px;
+  right: -2px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.corner-bl {
+  bottom: -2px;
+  left: -2px;
+  border-right: none;
+  border-top: none;
+}
+
+.corner-br {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+.sci-fi-input {
+  background: rgba(0, 243, 255, 0.05);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  color: var(--neon-blue);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  padding: 12px 20px;
+  width: 100%;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.3s ease;
+}
+
+.sci-fi-input:focus {
+  outline: none;
+  background: rgba(0, 243, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+  border-color: var(--neon-blue);
+}
+
+.sci-fi-button {
+  background: transparent;
+  border: 2px solid var(--neon-blue);
+  color: var(--neon-blue);
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 2px;
+  padding: 12px 24px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+}
+
+.sci-fi-button:hover {
+  background: var(--neon-blue);
+  color: #000;
+  box-shadow: 0 0 20px var(--neon-blue);
+  transform: translateY(-2px);
+}
+
+.sci-fi-button:active {
+  transform: translateY(0);
+}
+
+/* HUD Header */
+.hud-nav {
+  border-bottom: 2px solid var(--neon-blue);
+  background: linear-gradient(to bottom, rgba(5, 11, 20, 0.95), rgba(5, 11, 20, 0.8));
+  position: relative;
+}
+
+.hud-nav::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* Animations */
+@keyframes flicker {
+
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    opacity: 1;
+  }
+
+  20%,
+  24%,
+  55% {
+    opacity: 0.5;
+  }
+}
+
+.hologram-text {
+  animation: flicker 4s infinite;
+}
